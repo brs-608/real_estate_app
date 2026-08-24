@@ -27,6 +27,7 @@ class NotificationScreen extends StatelessWidget {
             ),
             NotificationBox(notificationText: "Broker has accepted your counter offer ! Now it's your turn.", notificationTitle: "Deal Status")
           ],
+
         ),
       ),
     );
