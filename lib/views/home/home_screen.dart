@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'NotificationScreen.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -32,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                             CircleAvatar(
                               backgroundColor: Colors.blue,
                               radius: 18,
-                              backgroundImage:AssetImage("assets/logo.jpg"),
+                              backgroundImage:AssetImage("assets/real.jpeg"),
                               // child: Image.asset("assets/logo.jpg"),
                             ),
                             Padding(
@@ -40,22 +42,27 @@ class HomeScreen extends StatelessWidget {
                                 child: Text("Hello Burhan",style: GoogleFonts.poppins(color: Colors.black,fontWeight: FontWeight.w500,fontSize: 16),)),
                           ],
                         ),
-                        Container(
-                          alignment: Alignment.center,
-                          height: 35,
-                          width: 35,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Colors.blueGrey.withValues(alpha: 0.2),
-                                  Colors.blueGrey.withValues(alpha: 0.1),
-                                ]
+                        GestureDetector(
+                          onTap: (){
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>NotificationScreen()));
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            height: 35,
+                            width: 35,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    Colors.blueGrey.withValues(alpha: 0.2),
+                                    Colors.blueGrey.withValues(alpha: 0.1),
+                                  ]
+                              ),
                             ),
+                            child: FaIcon(FontAwesomeIcons.bell,color: Colors.black.withValues(alpha: 0.6),size: 16,),
                           ),
-                          child: FaIcon(FontAwesomeIcons.bell,color: Colors.black.withValues(alpha: 0.6),size: 16,),
                         )
                       ],
                     ),

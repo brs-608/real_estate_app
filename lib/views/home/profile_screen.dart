@@ -14,7 +14,12 @@ class ProfileScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text("Profile",style: GoogleFonts.poppins(fontSize: 22,fontWeight: FontWeight.w600,color: Colors.black),),
+            Row(
+              children: [
+                Padding(padding : EdgeInsets.only(right: 5),child: FaIcon(FontAwesomeIcons.circleUser,size: 21,)),
+                Text("Profile",style: GoogleFonts.poppins(fontSize: 22,fontWeight: FontWeight.w400,color: Colors.black),),
+              ],
+            ),
             Padding(
               padding:  EdgeInsets.only(top: 20),
               child: Center(
