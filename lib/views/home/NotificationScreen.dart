@@ -4,9 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+class NotificationData{
+  String notificationTitle;
+  String notificationBody;
+  int notificationId;
+  NotificationData({required this.notificationId,required this.notificationTitle,required this.notificationBody});
+}
 
-class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({super.key});
+class NotificationScreen extends StatefulWidget {
+  @override
+  State<NotificationScreen> createState() => _NotificationScreenState();
+}
+
+class _NotificationScreenState extends State<NotificationScreen> {
+  // const NotificationScreen({super.key});
+  final List<NotificationData> _notifications = [
+    NotificationData(notificationId: 1, notificationBody: "Deal Status", notificationTitle: "hey buddy it's notification and it's big"),
+    NotificationData(notificationId: 2, notificationBody: "Deal Status", notificationTitle: "hey buddy it's notification and it's big"),
+    NotificationData(notificationId: 3, notificationBody: "Deal Status", notificationTitle: "hey buddy it's notification and it's big"),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +41,27 @@ class NotificationScreen extends StatelessWidget {
                 ),
               ],
             ),
-            NotificationBox(notificationText: "Broker has accepted your counter offer ! Now it's your turn.", notificationTitle: "Deal Status")
+            // NotificationBox(notificationText: "Broker has accepted your counter offer ! Now it's your turn.", notificationTitle: "Deal Status")
+            Expanded(
+              child: ListView.builder(
+                itemCount: _notifications.length,
+                  itemBuilder: (context,index){
+                    final notification = _notifications[index];
+                    return Dismissible(
+                      key: Key(notification.notificationId.toString()),
+                        direction: DismissDirection.horizontal,
+                        confirmDismiss: (direction) async{
+                          return true;
+                        },
+                        onDismissed: (direction){
+                            setState(() {
+                              _notifications.removeAt(index);
+                            });
+                        },
+                        child: NotificationBox(notificationText: notification.notificationTitle, notificationTitle: notification.notificationBody));
+                  }
+              ),
+            )
           ],
 
         ),
@@ -33,3 +69,4 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 }
+

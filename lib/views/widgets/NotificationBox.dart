@@ -10,7 +10,7 @@ class NotificationBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: 20,right: 20),
+      padding: EdgeInsets.only(left: 20,right: 20,top: 10,bottom: 10),
       child: Card(
         elevation: 7,
         shape: RoundedRectangleBorder(
@@ -18,7 +18,7 @@ class NotificationBox extends StatelessWidget {
         ),
         child: Container(
           padding: EdgeInsets.only(top: 15),
-          height: 150,
+          height: 145,
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
@@ -33,6 +33,7 @@ class NotificationBox extends StatelessWidget {
             )
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
                 padding: EdgeInsets.only(left : 20.0,right:20),
@@ -46,7 +47,7 @@ class NotificationBox extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.only(top: 5,left: 20,right: 20),
-                  child: Text(notificationText,style: GoogleFonts.poppins(fontSize: 14,fontWeight: FontWeight.w400,color: Colors.indigo.withValues(alpha: 0.5)),maxLines: 4,)),
+                  child: Text(notificationText,style: GoogleFonts.poppins(fontSize: 14,fontWeight: FontWeight.w400,color: Colors.indigo.withValues(alpha: 0.5)),maxLines: 4,textAlign: TextAlign.left,)),
               Padding(
                 padding: EdgeInsets.only(top: 10),
                 child: Row(
